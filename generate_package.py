@@ -144,15 +144,34 @@ Brand & Monetization Safety Rules:
 - `voiceover_script` must contain ONLY clean spoken words ready for TTS.
 """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=YouTubePackage,
-            temperature=0.6,
-        ),
-    )
+    ```python
+    import time
+
+    models_to_try = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+    response = None
+
+    for attempt in range(3):
+        for model_name in models_to_try:
+            try:
+                print(f"Trying model: {model_name} (attempt {attempt + 1})...")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=YouTubePackage,
+                        temperature=0.6,
+                    ),
+                )
+                break
+            except Exception as e:
+                print(f"{model_name} failed: {e}")
+                time.sleep(5)
+        if response is not None:
+            break
+
+    if response is None:
+        raise SystemExit("All Gemini models were temporarily unavailable. Please re-run.")
 
     package = YouTubePackage.model_validate_json(response.text)
 

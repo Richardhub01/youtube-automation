@@ -1,0 +1,51 @@
+name: Crimevault Content Package Generator
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Custom topic (leave blank to pull the next episode from topics.txt)"
+        required: false
+        default: ""
+      video_format:
+        description: "Format (only used if typing a custom topic above)"
+        required: false
+        default: "Long-Form Documentary (10-12 minutes, 1,400-1,800 words, 5-Act Formula)"
+  schedule:
+    # Runs automatically every day at 08:00 UTC (09:00 WAT)
+    - cron: "0 8 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate Crimevault package & send to Telegram
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VIDEO_TOPIC: ${{ github.event.inputs.topic }}
+          VIDEO_FORMAT: ${{ github.event.inputs.video_format }}
+        run: python generate_package.py
+
+      - name: Commit output & updated topics.txt back to repo
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/ topics.txt || true
+          git diff --staged --quiet || git commit -m "chore: generate Crimevault episode #${{ github.run_number }}"
+          git push

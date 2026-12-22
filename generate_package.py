@@ -75,10 +75,20 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50]
 
 
-async def create_voiceover(text: str, output_mp3: Path, voice: str = "en-US-AndrewNeural") -> None:
-    # Deep, calm documentary narrator tone matching the Crimevault blueprint
-    communicate = edge_tts.Communicate(text, voice, rate="-5%", pitch="-4Hz")
-    await communicate.save(str(output_mp3))
+async def create_voiceover(text: str, output_mp3: Path, voice: str = "en-US-AndrewNeural") -> bool:
+    voices_to_try = [voice, "en-US-ChristopherNeural", "en-US-GuyNeural"]
+    for attempt in range(3):
+        for v in voices_to_try:
+            try:
+                print(f"Generating voiceover with {v} (attempt {attempt + 1})...")
+                communicate = edge_tts.Communicate(text, v, rate="-5%", pitch="-4Hz")
+                await communicate.save(str(output_mp3))
+                if output_mp3.exists() and output_mp3.stat().st_size > 0:
+                    return True
+            except Exception as e:
+                print(f"edge-tts failed with {v}: {e}")
+                await asyncio.sleep(3)
+    return False
 
 
 def send_telegram_message(token: str, chat_id: str, text: str) -> None:
@@ -212,17 +222,19 @@ SCENES, VISUAL CUES & IMAGE PROMPTS:
     (folder / "brief.md").write_text(brief, encoding="utf-8")
 
     mp3_path = folder / "voiceover.mp3"
-    asyncio.run(create_voiceover(package.voiceover_script, mp3_path))
+    audio_ok = asyncio.run(create_voiceover(package.voiceover_script, mp3_path))
 
     tg_token = os.getenv("TELEGRAM_BOT_TOKEN")
     tg_chat_id = os.getenv("TELEGRAM_CHAT_ID")
     if tg_token and tg_chat_id:
         send_telegram_message(tg_token, tg_chat_id, brief)
-        send_telegram_audio(tg_token, tg_chat_id, mp3_path, f"Crimevault Voiceover: {package.title}")
-        print("Sent Crimevault package and voiceover to Telegram.")
-
-    print(f"Successfully generated Crimevault package in {folder}")
-
-
-if __name__ == "__main__":
-    main()
+        if audio_ok:
+            send_telegram_audio(tg_token, tg_chat_id, mp3_path, f"Crimevault Voiceover: {package.title}")
+            print("Sent Crimevault package and voiceover to Telegram.")
+        else:
+            send_telegram_message(
+                tg_token,
+                tg_chat_id,
+                "⚠️ Voiceover skipped (Edge-TTS dropped the connection on GitHub Actions). Your script is above—ready for Clipchamp/ElevenLabs.",
+            )
+            print("Sent Crimevault package to Telegram (audio skipped).")

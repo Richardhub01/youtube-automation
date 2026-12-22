@@ -238,3 +238,5 @@ SCENES, VISUAL CUES & IMAGE PROMPTS:
                 "⚠️ Voiceover skipped (Edge-TTS dropped the connection on GitHub Actions). Your script is above—ready for Clipchamp/ElevenLabs.",
             )
             print("Sent Crimevault package to Telegram (audio skipped).")
+if __name__ == "__main__":
+    main()

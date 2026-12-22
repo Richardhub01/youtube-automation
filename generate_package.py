@@ -144,7 +144,6 @@ Brand & Monetization Safety Rules:
 - `voiceover_script` must contain ONLY clean spoken words ready for TTS.
 """
 
-    ```python
     import time
 
     models_to_try = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash"]

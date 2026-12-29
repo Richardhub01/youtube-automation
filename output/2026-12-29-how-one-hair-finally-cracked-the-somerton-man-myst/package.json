@@ -1,0 +1,53 @@
+{
+  "title": "How One Hair Cracked the Somerton Man Mystery",
+  "alt_titles": [
+    "The 70-Year Somerton Man Secret Solved",
+    "DNA Just Solved Australia's Coldest Mystery"
+  ],
+  "thumbnail_text": "IDENTIFIED AT LAST",
+  "thumbnail_image_prompt": "A macro close-up of a forensic glass slide holding a single strand of human hair under a beam of harsh laboratory light, deep charcoal #0F1115 shadows, antique newspaper clippings in muted #EAE6DF newsprint tone blurred in the background, a striking #B91C1C crimson wax evidence seal tag visible, 9:16 vertical, no text, no watermarks",
+  "description": "In 1948, an unidentified man washed ashore in Adelaide with every label cut from his clothes and a scrap of paper reading Tamam Shud. For over seven decades, he was a ghost until modern DNA extracted from a plaster death mask changed everything.\n\nWho was Carl Webb, and why did he vanish without a trace? Tap the related video link above to open the full Crimevault investigation into the Somerton Man.\n\nDisclaimer: This documentary short is produced strictly for educational, historical, and journalistic purposes. All content adheres to YouTube community and advertiser-friendly guidelines.\n\nSubscribe to Crimevault for deep-dive cold cases and declassified mysteries.",
+  "seo_keywords": [
+    "somerton man solved",
+    "somerton man dna",
+    "carl webb",
+    "tamam shud case",
+    "true crime documentary",
+    "unsolved mysteries",
+    "cold cases",
+    "historical crime",
+    "crimevault",
+    "true crime stories",
+    "australian cold case",
+    "dna genealogy mystery",
+    "famous cold cases",
+    "unidentified body mysteries"
+  ],
+  "voiceover_script": "In 1948, a sharply dressed man washed ashore on an Australian beach with every single label cut from his clothing. In a secret pocket of his trousers, investigators found a torn scrap of paper printed with two Persian words: Tamam Shud, meaning it is ended. For seventy-four years, the Somerton Man remained one of the greatest riddles in forensic history. Was he a Cold War operative, an assassin, or a poisoned lover? Cold case detectives exhumed his remains, but the breakthrough did not come from a buried casket. It came from a single stray hair trapped inside the plaster death mask cast moments after his autopsy. In 2022, cutting-edge genetic genealogy matched the DNA to a Melbourne electrical engineer named Carl Webb. But why did he vanish, and why was he murdered? Tap the related video link now for the full case file.",
+  "scenes": [
+    {
+      "timestamp": "0:00-0:12",
+      "narration": "In 1948, a sharply dressed man washed ashore on an Australian beach with every single label cut from his clothing. In a secret pocket of his trousers, investigators found a torn scrap of paper printed with two Persian words: Tamam Shud, meaning it is ended.",
+      "visual_cue": "Eerie low-angle tilt of an empty vintage beach at twilight, cutting to a macro shot of a torn paper scrap showing aged Persian calligraphy.",
+      "image_prompt": "A macro shot of a weathered torn slip of vintage paper resting on dark wool fabric, faded typography reading Tamam Shud, cinematic documentary still, moody film noir lighting, muted charcoal and desaturated teal palette, subtle 35mm film grain, dramatic shadows, realistic historical photography style, 9:16 vertical, no text, no watermarks"
+    },
+    {
+      "timestamp": "0:12-0:25",
+      "narration": "For seventy-four years, the Somerton Man remained one of the greatest riddles in forensic history. Was he a Cold War operative, an assassin, or a poisoned lover?",
+      "visual_cue": "Black-and-white archival photograph style recreation of a 1940s coroner table and police detectives reviewing declassified dossier files.",
+      "image_prompt": "Vintage 1940s police detectives in trench coats reviewing an evidence dossier under a harsh overhead swinging incandescent lamp, shadows engulfing the interrogation room, cinematic documentary still, moody film noir lighting, muted charcoal and desaturated teal palette, subtle 35mm film grain, dramatic shadows, realistic historical photography style, 9:16 vertical, no text, no watermarks"
+    },
+    {
+      "timestamp": "0:25-0:38",
+      "narration": "Cold case detectives exhumed his remains, but the breakthrough did not come from a buried casket. It came from a single stray hair trapped inside the plaster death mask cast moments after his autopsy.",
+      "visual_cue": "Extreme close-up of a plaster mortuary death mask inside an archival museum vault, spotlighting a fine strand of hair embedded in the white plaster.",
+      "image_prompt": "A stark historical plaster bust death mask of a man placed on a dark steel forensics table, heavy raking side light revealing texture and a tiny human hair embedded in the plaster, cinematic documentary still, moody film noir lighting, muted charcoal and desaturated teal palette, subtle 35mm film grain, dramatic shadows, realistic historical photography style, 9:16 vertical, no text, no watermarks"
+    },
+    {
+      "timestamp": "0:38-0:50",
+      "narration": "In 2022, cutting-edge genetic genealogy matched the DNA to a Melbourne electrical engineer named Carl Webb. But why did he vanish, and why was he murdered? Tap the related video link now for the full case file.",
+      "visual_cue": "Modern digital DNA sequencer interface glowing in the dark, fading to an archival sepia portrait of a 1940s man stamped with an on-screen prompt arrow pointing to the related video.",
+      "image_prompt": "Forensic laboratory with a soft glowing DNA sequencer monitor casting a cyan glow over vintage archival records and family tree charts, cinematic documentary still, moody film noir lighting, muted charcoal and desaturated teal palette, subtle 35mm film grain, dramatic shadows, realistic historical photography style, 9:16 vertical, no text, no watermarks"
+    }
+  ]
+}
